@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2>2. Train a Predictive Model</h2>
+    <hr>
+    <div class="card mb-4">
+        <div class="card-header">Create a New Model</div>
+        <div class="card-body">
+            <form method="post">
+                <div class="mb-3">
+                    <label for="table_name" class="form-label">Select Dataset</label>
+                    <select class="form-select" id="table_name" name="table_name" required>
+                        <option selected disabled value="">Choose...</option>
+                        {% for table in tables %}
+                            <option value="{{ table }}">{{ table }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="model_name" class="form-label">New Model Name</label>
+                    <input type="text" class="form-control" id="model_name" name="model_name" placeholder="e.g., house_price_predictor" required>
+                </div>
+                <div class="mb-3">
+                    <label for="target_column" class="form-label">Column to Predict (Target)</label>
+                    <input type="text" class="form-control" id="target_column" name="target_column" placeholder="e.g., price" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Train Model</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">Existing Models and Status</div>
+        <div class="card-body">
+            {% if models %}
+            <table class="table">
+                <thead><tr><th>Model Name</th><th>Status</th></tr></thead>
+                <tbody>
+                    {% for model in models %}
+                    <tr>
+                        <td>{{ model.name }}</td>
+                        <td>
+                            <span class="badge 
+                                {% if model.status == 'complete' %} bg-success 
+                                {% elif model.status == 'training' %} bg-warning 
+                                {% elif model.status == 'error' %} bg-danger
+                                {% else %} bg-secondary {% endif %}">
+                                {{ model.status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="text-muted">No models trained yet.</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

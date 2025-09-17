@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2>1. Upload and Manage Data</h2>
+    <hr>
+    <div class="card mb-4">
+        <div class="card-header">Upload New CSV</div>
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="file" class="form-label">Select a CSV file to upload:</label>
+                    <input class="form-control" type="file" name="file" id="file" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Upload</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">Available Datasets in MindsDB</div>
+        <div class="card-body">
+            {% if tables %}
+                <ul class="list-group">
+                    {% for table in tables %}
+                        <li class="list-group-item">{{ table }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">No datasets found. Upload a CSV file to begin.</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,4 @@
+Flask
+mindsdb_sdk
+pandas
+python-dotenv
